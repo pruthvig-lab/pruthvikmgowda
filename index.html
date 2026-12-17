@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#060609"><title>PRUTHVIKGANA.COM // Drive Vault</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+*{box-sizing:border-box}body{background:#060609;color:#e5e7eb;background-image:linear-gradient(#ffffff07 1px,transparent 1px),linear-gradient(90deg,#ffffff07 1px,transparent 1px);background-size:30px 30px}
+.rgb{border:1px solid transparent;background:linear-gradient(#101019,#101019) padding-box,linear-gradient(110deg,#ff0055,#ffaa00,#00ff88,#00ccff,#aa00ff,#ff0055) border-box;background-size:100% 100%,300% 300%;animation:rgbic 7s linear infinite}
+@keyframes rgbic{to{background-position:0 0,300% 50%}}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#00ff88;box-shadow:0 0 12px #00ff88;animation:pulse 1.4s infinite}@keyframes pulse{50%{opacity:.25}}
+@keyframes reveal{0%{opacity:0;transform:scale(.92) translateY(12px)}100%{opacity:1;transform:none}}.reveal{animation:reveal .45s ease-out}
+button:focus-visible,input:focus-visible{outline:2px solid #00ccff;outline-offset:3px}
+</style></head>
+<body class="min-h-screen">
+<header class="max-w-5xl mx-auto px-5 py-5 flex items-center justify-between gap-3 border-b border-white/10">
+<div class="font-black tracking-widest text-sm sm:text-lg"><span class="dot mr-2"></span>PRUTHVIKGANA.COM</div>
+<span class="text-[10px] sm:text-xs text-amber-300 border border-amber-400/30 rounded-full px-3 py-2">BY PRUTHVIK GOWDA</span>
+</header>
+<main class="max-w-5xl mx-auto px-5 py-10">
+<section class="rgb rounded-2xl p-6 sm:p-9">
+<div class="flex justify-between flex-wrap gap-3"><span class="text-[10px] tracking-[.2em] text-cyan-300">COMPUTER WHIZZ // VERIFIED BUILD</span><span id="status" class="text-xs text-emerald-300">● VAULT LOCKED</span></div>
+<p class="text-xs text-gray-500 tracking-[.25em] mt-8">PERSONAL FILE DIRECTORY</p>
+<h1 class="text-3xl sm:text-5xl font-black mt-2">Welcome to the <span class="text-cyan-300">Drive Vault.</span></h1>
+<p class="text-gray-400 mt-4 max-w-2xl">Your files, presentations and projects — gathered in one place.</p>
+</section>
+<section id="login" class="reveal max-w-md mx-auto mt-8 bg-[#101019] border border-white/10 rounded-2xl p-6">
+<div class="text-center"><div class="text-4xl">🔐</div><h2 class="text-xl font-bold mt-3">VAULT ACCESS</h2><p class="text-xs text-gray-500 mt-2">ENTER YOUR PASSWORD TO CONTINUE</p></div>
+<form id="form" class="mt-6 space-y-3"><input id="pass" type="password" required autocomplete="off" class="w-full bg-black/40 border border-white/10 rounded-lg px-4 py-3" placeholder="Enter password"><button class="rgb w-full rounded-lg py-3 font-bold">UNLOCK VAULT →</button></form>
+<p id="error" class="text-xs text-rose-300 text-center mt-3" role="status"></p>
+</section>
+<section id="vault" class="hidden reveal mt-8">
+<div class="flex flex-wrap justify-between items-center gap-3"><div><p class="text-xs text-emerald-300">● ACCESS GRANTED</p><h2 class="text-2xl font-bold mt-1">Your files are ready.</h2><p class="text-xs text-gray-500 mt-1">Authorized by Pruthvik Gowda</p></div><button id="lock" class="border border-white/20 rounded-lg px-4 py-2 text-sm">LOCK VAULT</button></div>
+<div class="grid sm:grid-cols-2 gap-4 mt-5">
+<article class="bg-[#101019] border border-white/10 rounded-xl p-5"><div class="text-3xl">📁</div><p class="text-[10px] text-cyan-300 mt-4">GOOGLE DRIVE</p><h3 class="font-bold text-lg mt-1">Main File Folder</h3><p class="text-sm text-gray-500 mt-2">Presentations, projects and typed documents.</p><button id="open" class="rgb rounded-lg w-full py-3 mt-5 font-bold text-sm">OPEN ON DRIVE ↗</button></article>
+<article class="bg-[#101019] border border-white/10 rounded-xl p-5"><div class="text-3xl">⚡</div><p class="text-[10px] text-emerald-300 mt-4">QUICK ACCESS</p><h3 class="font-bold text-lg mt-1">Drive Folder Link</h3><p class="text-sm text-gray-500 mt-2">Open the same folder directly in Google Drive.</p><a href="https://drive.google.com/drive/folders/1MFC_ylmxAJYZfHXBTwfefOljXfZl_bll" target="_blank" rel="noopener" class="inline-block text-cyan-300 text-sm mt-5 hover:underline">View folder ↗</a></article>
+</div>
+</section>
+</main>
+<footer class="text-center text-[10px] text-gray-600 border-t border-white/10 mt-12 py-6">© 2026 PRUTHVIKGANA.COM · ALWAYS BY PRUTHVIK GOWDA</footer>
+<div id="grant" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm p-5 items-center justify-center">
+<div class="rgb reveal rounded-2xl p-7 max-w-sm w-full text-center"><span class="dot"></span><p class="text-[10px] tracking-[.2em] text-cyan-300 mt-3">PRUTHVIKGANA // DRIVE ACCESS</p><h2 class="text-2xl font-black text-emerald-300 mt-3">ACCESS GRANTED</h2><p class="text-sm text-gray-300 mt-4">Granting access for a permitted user by Pruthvik Gowda</p><div class="h-1.5 bg-white/10 rounded-full overflow-hidden mt-6"><div class="h-full bg-gradient-to-r from-pink-500 via-cyan-400 to-emerald-400 w-full animate-pulse"></div></div><p id="redirectText" class="text-[10px] text-gray-500 mt-3">CONNECTING TO GOOGLE DRIVE...</p></div>
+</div>
+<script>
+const DRIVE='https://drive.google.com/drive/folders/1MFC_ylmxAJYZfHXBTwfefOljXfZl_bll';
+const login=document.querySelector('#login'),vault=document.querySelector('#vault'),grant=document.querySelector('#grant');
+document.querySelector('#form').addEventListener('submit',e=>{e.preventDefault();let p=document.querySelector('#pass').value;if(p==='Pruthvik Gowda'){document.querySelector('#error').textContent='';login.classList.add('hidden');vault.classList.remove('hidden');document.querySelector('#status').textContent='● VAULT UNLOCKED'}else{document.querySelector('#error').textContent='ACCESS DENIED — Incorrect password';document.querySelector('#pass').value=''}});
+document.querySelector('#open').addEventListener('click',()=>{grant.classList.remove('hidden');grant.classList.add('flex');setTimeout(()=>{document.querySelector('#redirectText').textContent='ACCESS APPROVED · OPENING DRIVE...';window.location.href=DRIVE},1700)});
+document.querySelector('#lock').addEventListener('click',()=>{vault.classList.add('hidden');login.classList.remove('hidden');document.querySelector('#pass').value='';document.querySelector('#status').textContent='● VAULT LOCKED'});
+</script></body></html>
