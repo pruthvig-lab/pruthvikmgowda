@@ -43,7 +43,7 @@ button:focus-visible,input:focus-visible{outline:2px solid #00ccff;outline-offse
 <script>
 const DRIVE='https://drive.google.com/drive/folders/1MFC_ylmxAJYZfHXBTwfefOljXfZl_bll';
 const login=document.querySelector('#login'),vault=document.querySelector('#vault'),grant=document.querySelector('#grant');
-document.querySelector('#form').addEventListener('submit',e=>{e.preventDefault();let p=document.querySelector('#pass').value;if(p==='Pruthvik Gowda'){document.querySelector('#error').textContent='';login.classList.add('hidden');vault.classList.remove('hidden');document.querySelector('#status').textContent='● VAULT UNLOCKED'}else{document.querySelector('#error').textContent='ACCESS DENIED — Incorrect password';document.querySelector('#pass').value=''}});
+document.querySelector('#form').addEventListener('submit',e=>{e.preventDefault();let p=document.querySelector('#pass').value;if(p==='Pruthvik Gowda Gana'){document.querySelector('#error').textContent='';login.classList.add('hidden');vault.classList.remove('hidden');document.querySelector('#status').textContent='● VAULT UNLOCKED'}else{document.querySelector('#error').textContent='ACCESS DENIED — Incorrect password';document.querySelector('#pass').value=''}});
 document.querySelector('#open').addEventListener('click',()=>{grant.classList.remove('hidden');grant.classList.add('flex');setTimeout(()=>{document.querySelector('#redirectText').textContent='ACCESS APPROVED · OPENING DRIVE...';window.location.href=DRIVE},1700)});
 document.querySelector('#lock').addEventListener('click',()=>{vault.classList.add('hidden');login.classList.remove('hidden');document.querySelector('#pass').value='';document.querySelector('#status').textContent='● VAULT LOCKED'});
 </script></body></html>
