@@ -1,32 +1,24 @@
-PRUTHVIKGANA.COM — INTERACTIVE PORTFOLIO
-=======================================
+PRUTHVIK — ULTIMATE EDITION 2.1
 
-Upload the contents of this folder to your GitHub repository, keeping index.html at the root and the css/ and js/ folders intact.
+Includes 21 pages, including the new Pruthvi's P.A. Bot page.
+Terminal:
+- Functional portfolio-only command sandbox.
+- Commands: help, clear, about, projects, skills, roadmap, status, time, open <page>, ask <question>, theme dark.
+- Does not execute operating-system commands, access device files or run arbitrary code.
 
-Pages:
-- index.html       Home and quick navigation
-- projects.html    Projects
-- roadmap.html     SKYLINE ROLEPLAY development priorities
-- lab.html         Browser-only idea brief generator
-- journal.html     Development notes
-- about.html       About the developer
-- learning.html    Learning interests
-- vault.html       Google Drive shortcut
-- terminal.html    Harmless portfolio demo terminal
-- contact.html     Safe public feedback information
-- settings.html    Display settings
+Pruthvi's P.A. Bot:
+- Local scripted assistant with prepared responses and useful project-planning prompts.
+- No API key, account, server or internet AI connection is needed.
+- It is not a full generative AI model. A genuine cloud AI requires a secure backend and an eligible provider account; never put an API key in browser JavaScript or a public repository.
 
-Vercel:
-1. Import the GitHub repository into Vercel.
-2. Framework Preset: Other.
-3. Leave Build Command empty.
-4. Output Directory: . (or leave default for a static root project).
-5. Deploy.
+Deploy:
+1. Extract the ZIP.
+2. Replace the website files in your GitHub repository.
+3. Keep index.html at the root and preserve css/ and js/.
+4. Vercel should redeploy after the GitHub push. Framework preset: Other. No build command required.
 
-Important:
-- This is a static front-end website. It does not contain server-side authentication.
-- The Idea Lab creates a project brief locally in the browser; it does not send data to a server.
-- The Terminal page is a visual demo, not a real operating-system terminal.
-- Google Drive permissions are controlled by Google Drive, not by this website.
-- Do not upload passwords, private files, API keys, or personal contact details to a public repository.
-- Roadmap items describe priorities, not guaranteed completion dates.
+Safety and privacy:
+- Terminal commands are limited to this website.
+- P.A. messages stay in the browser and are not sent to a provider.
+- Vault access is controlled by Google Drive permissions.
+- Do not publish passwords, private files or personal secrets.
