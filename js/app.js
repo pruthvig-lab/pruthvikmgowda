@@ -23,7 +23,7 @@ $('#focusReset')?.addEventListener('click',()=>{if(focusInterval)clearInterval(f
 
 // Edition 2.1: portfolio terminal sandbox
 const terminalOut=$('#terminalOutput'),terminalInput=$('#terminalInput');
-const pageMap={home:'index.html',dashboard:'dashboard.html',projects:'projects.html',roadmap:'roadmap.html',now:'now.html',gallery:'gallery.html',milestones:'milestones.html',updates:'updates.html','idea lab':'lab.html',lab:'lab.html',playground:'playground.html',journal:'journal.html',learning:'learning.html',resources:'resources.html',principles:'principles.html',faq:'faq.html',about:'about.html',pa:'pa.html',assistant:'pa.html',vault:'vault.html',terminal:'terminal.html',contact:'contact.html',settings:'settings.html'};
+const pageMap={universe:'universe.html',home:'index.html',dashboard:'dashboard.html',projects:'projects.html',roadmap:'roadmap.html',now:'now.html',gallery:'gallery.html',milestones:'milestones.html',updates:'updates.html','idea lab':'lab.html',lab:'lab.html',playground:'playground.html',journal:'journal.html',learning:'learning.html',resources:'resources.html',principles:'principles.html',faq:'faq.html',about:'about.html',pa:'pa.html',assistant:'pa.html',vault:'vault.html',terminal:'terminal.html',contact:'contact.html',settings:'settings.html'};
 function termLine(text,cls=''){if(!terminalOut)return;const p=document.createElement('p');p.textContent=text;if(cls)p.className=cls;terminalOut.appendChild(p);terminalOut.scrollTop=terminalOut.scrollHeight}
 function runTerminal(raw){const cmd=raw.trim();if(!cmd)return;termLine('visitor@portfolio:~$ '+cmd,'term-command');const parts=cmd.split(/\s+/),key=(parts[0]||'').toLowerCase(),arg=parts.slice(1).join(' ').toLowerCase();
 if(key==='help'){termLine('AVAILABLE COMMANDS');termLine('help                 Show this list');termLine('clear                Clear terminal output');termLine('about                About the creator');termLine('projects             Show featured project');termLine('skills               Show learning areas');termLine('roadmap              Show development priorities');termLine('status               Show portfolio status');termLine('time                 Show local browser time');termLine('open <page>          Open a portfolio page');termLine('ask <question>       Open P.A. Bot with your question');termLine('theme dark           Apply the default dark theme');}
@@ -45,6 +45,9 @@ $('#terminalClearTop')?.addEventListener('click',()=>{terminalOut.innerHTML='';t
 // P.A. local assistant. This is deliberately transparent: no external AI/API is called.
 const paChat=$('#paChat'),paInput=$('#paInput');
 function paReply(q){const s=q.toLowerCase();
+if(/^remember\s*:/i.test(q)){const note=q.replace(/^remember\s*:/i,'').trim();try{localStorage.setItem('pga25_pa_notes',note)}catch{}return note?'Saved that note in this browser only.':'Add a note after remember:.'}
+if(/what do you remember/.test(s)){let note='';try{note=localStorage.getItem('pga25_pa_notes')||''}catch{}return note?'Your saved local note: '+note:'I do not have a saved note on this device yet. Try: remember: your note.'}
+if(/forget memory|clear memory/.test(s)){try{localStorage.removeItem('pga25_pa_notes')}catch{}return 'Your saved local note has been cleared from this browser.'}
 if(/what can you do|help|capabilities/.test(s))return 'I can explain the portfolio pages, help plan SKYLINE ROLEPLAY tasks, suggest debugging steps, and create simple project checklists. I run locally with prepared responses, so I may not understand every question.';
 if(/skyline|game|godot|character|glb|map|city|vehicle/.test(s))return 'For SKYLINE ROLEPLAY, keep the next task small: reproduce one issue, capture the exact error, isolate the affected scene or asset, make one change, then test again on the target phone. Prioritise a stable playable core before adding multiplayer or extra systems.';
 if(/debug|error|bug|crash|not work|broken/.test(s))return 'Debug checklist:\\n1. Reproduce the issue.\\n2. Copy the exact error text and line number.\\n3. Identify the file or scene involved.\\n4. Change one thing at a time.\\n5. Test the same steps again.\\n6. Keep a backup of the last working build.';
@@ -63,3 +66,39 @@ if(paInput&&sessionStorage.getItem('pa_prefill')){paInput.value=sessionStorage.g
 
 // Edition 2.2: floating Nexus hologram controls
 document.addEventListener('DOMContentLoaded',()=>{const orb=document.getElementById('holoOrb'),panel=document.getElementById('holoPanel'),close=document.getElementById('holoClose');if(orb&&panel){orb.addEventListener('click',()=>panel.classList.toggle('open'));close?.addEventListener('click',()=>panel.classList.remove('open'));document.addEventListener('keydown',e=>{if(e.key==='Escape')panel.classList.remove('open')});}});
+
+
+// ULTIMATE EDITION 2.5 — persistent, local-only workspace enhancements.
+(()=>{
+ const $id=id=>document.getElementById(id);
+ const safeGet=(k,d='')=>{try{return localStorage.getItem(k)??d}catch{return d}};
+ const safeSet=(k,v)=>{try{localStorage.setItem(k,v)}catch{}}
+ // Progress indicator.
+ const bar=document.createElement('div');bar.className='world-progress';bar.setAttribute('aria-hidden','true');document.body.appendChild(bar);
+ const updateProgress=()=>{const max=document.documentElement.scrollHeight-innerHeight;bar.style.width=(max>0?Math.min(100,scrollY/max*100):0)+'%'};
+ addEventListener('scroll',updateProgress,{passive:true});addEventListener('resize',updateProgress);updateProgress();
+ // Local display preferences survive refreshes on this browser.
+ const prefs={motion:safeGet('pga25_motion','off'),glow:safeGet('pga25_glow','on'),focus:safeGet('pga25_focus','off'),large:safeGet('pga25_large','off'),contrast:safeGet('pga25_contrast','off')};
+ const apply=()=>{document.body.classList.toggle('reduce-motion',prefs.motion==='on');document.body.classList.toggle('pga-ambient-off',prefs.glow==='off');document.body.classList.toggle('pga-focus',prefs.focus==='on');document.body.classList.toggle('pga-large',prefs.large==='on');document.body.classList.toggle('pga-high-contrast',prefs.contrast==='on')};apply();
+ const setPref=(k,v)=>{prefs[k]=v;safeSet('pga25_'+k,v);apply();};
+ const stamp=document.createElement('div');stamp.className='creator-stamp';stamp.textContent='CREATED BY PRUTHVIKGANA · PRUTHVIKGANA.COM';const content=document.querySelector('.content');const footer=content?.querySelector('footer');if(content){if(footer)content.insertBefore(stamp,footer);else content.appendChild(stamp)}
+ // Universal bottom dock.
+ const dock=document.createElement('nav');dock.className='pga-dock';dock.setAttribute('aria-label','Quick workspace dock');dock.innerHTML='<a href="index.html" aria-label="Home">⌂</a><a href="projects.html" aria-label="Projects">◈</a><a href="universe.html" aria-label="Creator Universe">✧</a><a href="pa.html" aria-label="P.A. assistant">P.A.</a><button type="button" id="dockSearch" aria-label="Open quick navigation">⌕</button>';
+ document.body.appendChild(dock);$id('dockSearch')?.addEventListener('click',()=>$id('commandLaunch')?.click());
+ // Existing settings page now reflects saved settings.
+ const syncSwitch=(id,key,onText='ON',offText='OFF')=>{const b=$id(id);if(!b)return;const on=prefs[key]==='on';b.setAttribute('aria-pressed',String(on));b.textContent=on?onText:offText;b.addEventListener('click',()=>{setPref(key,prefs[key]==='on'?'off':'on');syncSwitch(id,key,onText,offText)},{once:true})};
+ syncSwitch('motionToggle','motion');syncSwitch('glowToggle','glow','ON','OFF');syncSwitch('largeTextToggle','large');syncSwitch('contrastToggle','contrast');
+ $id('resetSettings')?.addEventListener('click',()=>{setPref('motion','off');setPref('glow','on');setPref('focus','off');setPref('large','off');setPref('contrast','off');location.reload()});
+ $id('universeAmbient')?.addEventListener('click',()=>setPref('glow',prefs.glow==='on'?'off':'on'));
+ $id('universeFocus')?.addEventListener('click',()=>setPref('focus',prefs.focus==='on'?'off':'on'));
+ $id('universeTop')?.addEventListener('click',()=>scrollTo({top:0,behavior:prefs.motion==='on'?'auto':'smooth'}));
+ // P.A. notes are stored locally; never represented as real AI memory.
+ const memory=$id('paMemory'),status=$id('paMemoryStatus');
+ if(memory){memory.value=safeGet('pga25_pa_notes','');$id('savePaMemory')?.addEventListener('click',()=>{safeSet('pga25_pa_notes',memory.value.trim());if(status)status.textContent='Saved on this device.'});$id('clearPaMemory')?.addEventListener('click',()=>{memory.value='';safeSet('pga25_pa_notes','');if(status)status.textContent='Local notes cleared.'})}
+ // P.A. recognises note-memory commands, but still uses prepared local responses.
+ const oldReply=window.paReply;
+ const paBox=$id('paInput');
+ if(paBox){const form=$id('paForm');form?.addEventListener('submit',()=>{const q=paBox.value.trim();if(/^remember\s*:/i.test(q)){safeSet('pga25_pa_notes',q.replace(/^remember\s*:/i,'').trim());setTimeout(()=>{if(status)status.textContent='Saved on this device.'},0)}if(/what do you remember/i.test(q)){const note=safeGet('pga25_pa_notes','');setTimeout(()=>{const chat=$id('paChat');if(chat&&note){const d=document.createElement('div');d.className='pa-message bot';d.innerHTML='<b>P.A.</b><p></p>';d.querySelector('p').textContent='Your saved local note: '+note;chat.appendChild(d)}},0)}},{capture:true})}
+ // Keyboard shortcut for the quick navigator works on mobile keyboards too.
+ document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();$id('commandLaunch')?.click()}});
+})();
