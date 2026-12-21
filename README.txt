@@ -1,24 +1,33 @@
-PRUTHVIK — ULTIMATE EDITION 2.1
+PRUTHVIKGANA.COM — ULTIMATE EDITION 2.5
 
-Includes 21 pages, including the new Pruthvi's P.A. Bot page.
-Terminal:
-- Functional portfolio-only command sandbox.
-- Commands: help, clear, about, projects, skills, roadmap, status, time, open <page>, ask <question>, theme dark.
-- Does not execute operating-system commands, access device files or run arbitrary code.
+A responsive, mobile-first creator portfolio with 22 pages, including Creator Universe.
 
-Pruthvi's P.A. Bot:
-- Local scripted assistant with prepared responses and useful project-planning prompts.
-- No API key, account, server or internet AI connection is needed.
-- It is not a full generative AI model. A genuine cloud AI requires a secure backend and an eligible provider account; never put an API key in browser JavaScript or a public repository.
+New in 2.5:
+- Creator Universe hub linking the main project and workspace modules.
+- Persistent local display preferences: reduced motion, ambient glow and focus mode.
+- Global quick dock, scroll progress indicator and creator attribution on every page.
+- P.A. local notes panel. Notes are saved only in this browser/device using local storage.
+- Keyboard shortcut Ctrl/Cmd + K for quick navigation.
+- Improved atmospheric styling and responsive layouts.
 
-Deploy:
-1. Extract the ZIP.
-2. Replace the website files in your GitHub repository.
-3. Keep index.html at the root and preserve css/ and js/.
-4. Vercel should redeploy after the GitHub push. Framework preset: Other. No build command required.
+Important limitations:
+- P.A. is still a local scripted assistant, NOT a generative AI model.
+- P.A. notes are local to this browser and do not sync across devices.
+- Terminal is a portfolio-only command sandbox; it does not run device commands or arbitrary code.
+- No API key, private file or external AI account is required.
 
-Safety and privacy:
-- Terminal commands are limited to this website.
-- P.A. messages stay in the browser and are not sent to a provider.
-- Vault access is controlled by Google Drive permissions.
-- Do not publish passwords, private files or personal secrets.
+Deploy from Android:
+1. Extract this ZIP using a file manager.
+2. Upload/replace the website files in your GitHub repository.
+3. Keep index.html at the root and preserve the css/ and js/ folders.
+4. Vercel should redeploy after the GitHub push. Use the Other preset; no build command is required.
+
+Privacy:
+- Saved P.A. notes and display preferences stay in this browser's local storage.
+- Vault access remains controlled by Google Drive permissions.
+- Do not put passwords, API keys or private files in the public repository.
+
+2.5 CREATOR STORY UPDATE
+- Added creator portrait and two supplied SKYLINE ROLEPLAY gameplay screenshots.
+- Reworked About around player experience, community trust, learning and creating value.
+- Screenshots represent current development progress, not a finished-game claim.
