@@ -1,5 +1,5 @@
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const menu=$('#menuBtn'),side=$('#sidebar');if(menu&&side){menu.addEventListener('click',()=>{const o=side.classList.toggle('open');menu.setAttribute('aria-expanded',String(o));menu.textContent=o?'✕ Close':'☰ Menu'});document.addEventListener('click',e=>{if(innerWidth<=780&&side.classList.contains('open')&&!side.contains(e.target)&&!menu.contains(e.target)){side.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.textContent='☰ Menu'}})}
+const menu=$('#menuBtn'),side=$('#sidebar');if(menu&&side){menu.addEventListener('click',()=>{const o=side.classList.toggle('open');menu.setAttribute('aria-expanded',String(o));menu.textContent=o?'✕ Close':'☰ Menu'});document.addEventListener('click',e=>{if(innerWidth<=900&&side.classList.contains('open')&&!side.contains(e.target)&&!menu.contains(e.target)){side.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.textContent='☰ Menu'}})}
 const y=$('[data-year]');if(y)y.textContent=new Date().getFullYear();const clock=$('#clock');function tick(){if(clock)clock.textContent=new Intl.DateTimeFormat(undefined,{hour:'2-digit',minute:'2-digit'}).format(new Date())}tick();setInterval(tick,30000);
 const modal=$('#commandModal'),launch=$('#commandLaunch'),search=$('#commandSearch');function close(){modal?.classList.remove('open')}function open(){modal?.classList.add('open');search?.focus()}launch?.addEventListener('click',open);$('#closeCommand')?.addEventListener('click',close);modal?.addEventListener('click',e=>{if(e.target===modal)close()});document.addEventListener('keydown',e=>{if(e.key==='Escape')close();if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();open()}});search?.addEventListener('input',()=>$$('#commandLinks a').forEach(a=>a.hidden=!a.textContent.toLowerCase().includes(search.value.toLowerCase())));
 const focus={world:'Improving the city environment, greenery and the overall sense of place.',characters:'Working toward reliable character and animation loading instead of placeholder models.',mobile:'Prioritising touch-friendly controls, performance and testing on mobile devices.'};$$('[data-focus]').forEach(b=>b.addEventListener('click',()=>{$$('[data-focus]').forEach(x=>x.classList.toggle('active',x===b));$('#focusOutput').textContent=focus[b.dataset.focus]}));
@@ -134,8 +134,6 @@ document.addEventListener('DOMContentLoaded',()=>{const orb=document.getElementB
 })();
 
 
-// V4.0 — concealed decode easter egg. Type the word "decode" on the home page.
-(()=>{const egg=document.getElementById('decodeEasterEgg');if(!egg)return;let buffer='';document.addEventListener('keydown',e=>{if(e.ctrlKey||e.altKey||e.metaKey)return;if(e.key.length!==1)return;buffer=(buffer+e.key.toLowerCase()).slice(-6);if(buffer==='decode'){egg.classList.add('revealed');egg.scrollIntoView({behavior:'smooth',block:'nearest'});buffer='';}});})();
 
 
 
