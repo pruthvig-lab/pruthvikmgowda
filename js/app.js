@@ -42,26 +42,62 @@ $('#terminalForm')?.addEventListener('submit',e=>{e.preventDefault();runTerminal
 $$('[data-terminal]').forEach(b=>b.addEventListener('click',()=>{runTerminal(b.dataset.terminal);terminalInput?.focus()}));
 $('#terminalClearTop')?.addEventListener('click',()=>{terminalOut.innerHTML='';termLine('Terminal cleared. Type help to continue.')});
 
-// P.A. local assistant. This is deliberately transparent: no external AI/API is called.
+// P.A. assistant — online AI when configured, transparent offline fallback.
 const paChat=$('#paChat'),paInput=$('#paInput');
-function paReply(q){const s=q.toLowerCase();
-if(/^remember\s*:/i.test(q)){const note=q.replace(/^remember\s*:/i,'').trim();try{localStorage.setItem('pga25_pa_notes',note)}catch{}return note?'Saved that note in this browser only.':'Add a note after remember:.'}
-if(/what do you remember/.test(s)){let note='';try{note=localStorage.getItem('pga25_pa_notes')||''}catch{}return note?'Your saved local note: '+note:'I do not have a saved note on this device yet. Try: remember: your note.'}
-if(/forget memory|clear memory/.test(s)){try{localStorage.removeItem('pga25_pa_notes')}catch{}return 'Your saved local note has been cleared from this browser.'}
-if(/what can you do|help|capabilities/.test(s))return 'I can explain the portfolio pages, help plan SKYLINE ROLEPLAY tasks, suggest debugging steps, and create simple project checklists. I run locally with prepared responses, so I may not understand every question.';
-if(/skyline|game|godot|character|glb|map|city|vehicle/.test(s))return 'For SKYLINE ROLEPLAY, keep the next task small: reproduce one issue, capture the exact error, isolate the affected scene or asset, make one change, then test again on the target phone. Prioritise a stable playable core before adding multiplayer or extra systems.';
-if(/debug|error|bug|crash|not work|broken/.test(s))return 'Debug checklist:\\n1. Reproduce the issue.\\n2. Copy the exact error text and line number.\\n3. Identify the file or scene involved.\\n4. Change one thing at a time.\\n5. Test the same steps again.\\n6. Keep a backup of the last working build.';
-if(/website|portfolio|design|page|css|html/.test(s))return 'Website improvement checklist: check every navigation link, test at phone width, keep headings readable, add real project screenshots when available, label unfinished work honestly, and make every button do something useful.';
-if(/plan|roadmap|next/.test(s))return 'A sensible next-step plan:\\n1. Choose one user-visible outcome.\\n2. Split it into tasks that can be tested separately.\\n3. Build the smallest working version.\\n4. Test on the actual target device.\\n5. Record what still fails before expanding.';
-if(/hello|hi|hey/.test(s))return 'Hello! What are you building today? I can help with the portfolio or basic SKYLINE ROLEPLAY planning.';
-if(/million|money|earn|business/.test(s))return 'Build useful skills and real projects first. Avoid shortcuts promising quick money. A portfolio can show what you have actually built, what you learned and how you solve problems.';
-if(/privacy|data|store|send/.test(s))return 'This P.A. edition uses local prepared responses. It does not send your messages to an AI provider or save a chat history on a server. Reloading the page clears the conversation.';
-return 'I don’t have a prepared answer for that yet. Try asking about SKYLINE ROLEPLAY, debugging, website improvements, project planning or what I can do. This local edition is not a full generative AI model.'}
-function addPaMessage(who,text){if(!paChat)return;const d=document.createElement('div');d.className='pa-message '+who;const b=document.createElement('b');b.textContent=who==='user'?'YOU':'P.A.';const p=document.createElement('p');p.textContent=text;d.append(b,p);paChat.appendChild(d);paChat.scrollTop=paChat.scrollHeight}
-function sendPa(q){const text=q.trim();if(!text)return;addPaMessage('user',text);addPaMessage('bot',paReply(text))}
-$('#paForm')?.addEventListener('submit',e=>{e.preventDefault();sendPa(paInput.value);paInput.value='';paInput.focus()});
+const paHistory=[];
+const PA_IDENTITY = {
+ creator: 'I was created by PruthvikGana.',
+ owner: 'My owner is Pruthvik Gowda M.',
+ purpose: 'I work for Pruthvik and help visitors of PRUTHVIKGANA.COM.'
+};
+function localPaReply(q){
+ const s=q.toLowerCase();
+ const identity=[];
+ if(/who (made|created|built) you|your creator|who is your creator/.test(s))identity.push(PA_IDENTITY.creator);
+ if(/who (is )?(your )?owner|who owns you/.test(s))identity.push(PA_IDENTITY.owner);
+ if(/who do you work for|whom do you work for|who are you working for|your purpose|what is your purpose/.test(s))identity.push(PA_IDENTITY.purpose);
+ if(identity.length)return identity.join(' ');
+ if(/^remember\s*:/i.test(q)){const note=q.replace(/^remember\s*:/i,'').trim();try{localStorage.setItem('pga25_pa_notes',note)}catch{}return note?'Saved that note on this device.':'Add a note after remember:.'}
+ if(/what do you remember/.test(s)){let note='';try{note=localStorage.getItem('pga25_pa_notes')||''}catch{}return note?'Your saved local note: '+note:'I do not have a saved note on this device yet.'}
+ if(/forget memory|clear memory/.test(s)){try{localStorage.removeItem('pga25_pa_notes')}catch{}return 'Your saved local note has been cleared from this browser.'}
+ return null;
+}
+function addPaMessage(who,text){
+ if(!paChat)return null;
+ const d=document.createElement('div');d.className='pa-message '+who;
+ const b=document.createElement('b');b.textContent=who==='user'?'YOU':'P.A.';
+ const p=document.createElement('p');p.textContent=text;d.append(b,p);paChat.appendChild(d);paChat.scrollTop=paChat.scrollHeight;return p;
+}
+async function paReply(q){
+ const local=localPaReply(q);if(local)return local;
+ const endpoint=(window.PA_CONFIG&&window.PA_CONFIG.endpoint||'').trim();
+ if(!endpoint)return 'P.A. is currently in offline mode. The AI backend has not been connected yet. I can still identify my creator, owner and purpose, and handle saved notes. Once the secure backend endpoint is configured, I can answer general questions.';
+ try{
+  const response=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:[...paHistory,{role:'user',content:q}].slice(-10)})});
+  const data=await response.json().catch(()=>({}));
+  if(!response.ok)throw new Error(data.error||`Backend returned ${response.status}`);
+  if(typeof data.reply!=='string'||!data.reply.trim())throw new Error('The AI returned an empty answer.');
+  return data.reply.trim();
+ }catch(err){
+  console.warn('P.A. backend unavailable:',err);
+  return 'I could not reach my AI service right now. Please check the backend connection and try again. Your message has not been saved to a server.';
+ }
+}
+async function sendPa(q){
+ const text=q.trim();if(!text)return;
+ addPaMessage('user',text);
+ const placeholder=addPaMessage('bot','Thinking…');
+ const answer=await paReply(text);
+ if(placeholder)placeholder.textContent=answer;
+ // Keep a short in-memory conversation; it is cleared when the page is reloaded.
+ if(!/^(remember\s*:|what do you remember|forget memory|clear memory)/i.test(text)){
+  paHistory.push({role:'user',content:text},{role:'assistant',content:answer});
+  if(paHistory.length>12)paHistory.splice(0,paHistory.length-12);
+ }
+}
+$('#paForm')?.addEventListener('submit',e=>{e.preventDefault();const q=paInput.value;paInput.value='';sendPa(q);paInput.focus()});
 $$('[data-pa]').forEach(b=>b.addEventListener('click',()=>sendPa(b.dataset.pa)));
-$('#paClear')?.addEventListener('click',()=>{paChat.innerHTML='';addPaMessage('bot','Chat cleared. What would you like to work on?')});
+$('#paClear')?.addEventListener('click',()=>{paChat.innerHTML='';paHistory.length=0;addPaMessage('bot','Chat cleared. I was created by PruthvikGana, owned by Pruthvik Gowda M, and I work for Pruthvik and visitors of PRUTHVIKGANA.COM. What would you like to ask?')});
 if(paInput&&sessionStorage.getItem('pa_prefill')){paInput.value=sessionStorage.getItem('pa_prefill');sessionStorage.removeItem('pa_prefill');paInput.focus()}
 
 // Edition 2.2: floating Nexus hologram controls
