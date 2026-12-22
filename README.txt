@@ -1,8 +1,26 @@
-PRUTHVIKGANA.COM — ULTIMATE EDITION 2.5
+PRUTHVIKGANA.COM — V4.0 AURELUX CREATOR EXPERIENCE
 
-A responsive, mobile-first creator portfolio with 22 pages, including Creator Universe.
+V4.0 adds a broader, more premium multi-page experience while preserving the existing project content and P.A. integration.
 
-New in 2.5:
+NEW IN V4.0:
+- Ten new destinations: Launchpad, Experience, Case Study, Timeline, Achievements, Observatory, Archive, Design Principles, Community and Field Notes.
+- Premium midnight-navy visual system with electric-blue and platinum highlights, glass-like surfaces, refined spacing and responsive layouts.
+- Expanded homepage navigation and global quick-jump destinations.
+- Hidden decode easter egg: on the homepage, type the word "decode" to reveal the retained var_flow_error message. It is not shown during normal browsing.
+- New project case study explains current goals and constraints without claiming unfinished features are complete.
+
+PRUTHVIKGANA.COM — V4.0 AURELUX CREATOR EXPERIENCE
+
+A responsive, mobile-first luxury-premium creator experience with 33 pages, including Creator Studio, Creator Universe, project case study, timeline, observatory, archive and community sections.
+
+New in V3.0:
+- Added Creator Studio with a browser-local task board and end-of-session review.
+- Refined visual system, spacing, page hero sections, cards, focus states and mobile layouts.
+- Added Creator Studio to global navigation, quick jump and terminal page navigation.
+- Updated visible version labels to V3.0.
+- Updated bundled Worker reference to support OpenAI-compatible choices responses and a configurable MODEL_ID.
+
+Included from 2.5:
 - Creator Universe hub linking the main project and workspace modules.
 - Persistent local display preferences: reduced motion, ambient glow and focus mode.
 - Global quick dock, scroll progress indicator and creator attribution on every page.
@@ -11,10 +29,10 @@ New in 2.5:
 - Improved atmospheric styling and responsive layouts.
 
 Important limitations:
-- P.A. is still a local scripted assistant, NOT a generative AI model.
+- P.A. can use the configured Cloudflare AI backend. Some identity and note features also have local browser behaviour.
 - P.A. notes are local to this browser and do not sync across devices.
 - Terminal is a portfolio-only command sandbox; it does not run device commands or arbitrary code.
-- No API key, private file or external AI account is required.
+- The website frontend contains no provider API key. The separately deployed Cloudflare Worker uses the Workers AI binding.
 
 Deploy from Android:
 1. Extract this ZIP using a file manager.
@@ -27,7 +45,7 @@ Privacy:
 - Vault access remains controlled by Google Drive permissions.
 - Do not put passwords, API keys or private files in the public repository.
 
-2.5 CREATOR STORY UPDATE
+CREATOR STORY UPDATE (2.5)
 - Added creator portrait and two supplied SKYLINE ROLEPLAY gameplay screenshots.
 - Reworked About around player experience, community trust, learning and creating value.
 - Screenshots represent current development progress, not a finished-game claim.
@@ -93,3 +111,32 @@ PRIVACY AND LIMITATIONS
   rate limiting / abuse controls and monitor AI usage.
 - Never ask visitors for passwords, payment details, addresses or sensitive data.
 - P.A. is an AI assistant, not a guaranteed factual authority.
+
+
+V3.0 DATA NOTES
+- Creator Studio tasks and review notes are stored only in this browser/device using localStorage. They do not sync.
+- The P.A. frontend endpoint remains configured in js/pa-config.js.
+- Cloudflare Worker deployment is separate from Vercel website deployment. If you use the bundled pa-backend/worker.js, verify MODEL_ID in Cloudflare before deploying. Never publish account tokens or secrets.
+- The public website should contain no private files or credentials.
+
+
+ULTIMATE EDITION 5.0 — IMMERSIVE EXPANSION
+- New dedicated skyline.html project showcase connected to the official SKYLINE ROLEPLAY website.
+- Cinematic CSS 3D-inspired city scene, layered rings, animated core and responsive gallery.
+- Subtle pointer tilt on supported desktop devices; no forced motion on touch or reduced-motion settings.
+- Added SKYLINE ROLEPLAY to global sidebar and quick navigation.
+- Expanded homepage with flagship project and immersive experience sections.
+- Official site currently lists Android, v1.0.0 and online server status; player/citizen telemetry is pending, so no fabricated live counts are shown.
+- Existing P.A. Worker and hidden decode easter egg retained.
+
+
+ULTIMATE EDITION 5.1 — P.A. INTELLIGENCE WORKSPACE
+- Rebuilt the P.A. page as a premium glass-style assistant workspace with a dimensional P.A. avatar.
+- Added multiple conversations with local browser persistence, switching, deletion and export to a text file.
+- Added per-answer copy and optional text-to-speech controls. Voice input is available where the browser supports Web Speech recognition.
+- Added clearer response/loading states and a 45-second request timeout.
+- Preserved the configured Cloudflare Worker endpoint and creator/owner identity answers.
+- Updated the Worker system context with the official SKYLINE ROLEPLAY website and guidance not to invent live player telemetry or claim unfinished features are complete.
+- Conversation history and creator notes remain local to the browser/device; they do not sync across devices. AI messages are sent to the configured Worker when a user submits them.
+- The Worker remains a separate Cloudflare deployment. Updating this website ZIP does not redeploy the Worker.
+- Voice features depend on browser support and permissions. Text chat remains available without voice support.
