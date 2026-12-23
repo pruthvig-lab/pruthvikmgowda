@@ -1,3 +1,7 @@
+PRUTHVIKGANA.COM — V5.4 REBUILT
+
+This rebuild prioritises reliable rendering on mobile and desktop browsers. The responsive layout has been isolated in css/mobile-stability.css and loaded after the main stylesheet on every page. The mobile navigation now has explicit open/close, outside-tap, Escape, and resize handling.
+
 PRUTHVIKGANA.COM — V5.4 ATELIER NOIR / LUXURY CREATOR EDITION
 
 V5.4 adds a more refined obsidian-and-champagne design direction, plus two personal showcase destinations.
