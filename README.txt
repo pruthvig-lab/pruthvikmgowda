@@ -39,3 +39,11 @@ V5.4 — PRIVATE LUXURY EDITION
 - Added Journal Room: private browser-local notes with export and delete controls. Notes do not sync between devices.
 - Added a new homepage Signature Collection section and more refined luxury styling across the website.
 - Preserved Dream Garage, YouTube channel, P.A. and SKYLINE ROLEPLAY pages.
+
+
+V5.5 UPDATE
+- Reorganized the long sidebar into five collapsible navigation groups.
+- Added a navigation search field.
+- Added a consistent searchable quick-jump palette to every page.
+- Added keyboard shortcut Ctrl/Cmd + K and Escape to close.
+- Recent page history is stored locally in the current browser only.
