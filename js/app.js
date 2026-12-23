@@ -139,3 +139,53 @@ document.addEventListener('DOMContentLoaded',()=>{const orb=document.getElementB
 
 // V5.0 — subtle pointer-based dimensional cards; touch devices keep static accessible layouts.
 (()=>{const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;const fine=window.matchMedia('(pointer:fine)').matches;if(reduce||!fine)return;document.querySelectorAll('[data-tilt]').forEach(el=>{let rect;const move=e=>{rect=rect||el.getBoundingClientRect();const x=(e.clientX-rect.left)/rect.width-.5;const y=(e.clientY-rect.top)/rect.height-.5;el.style.transform=`perspective(1100px) rotateX(${(-y*4).toFixed(2)}deg) rotateY(${(x*5).toFixed(2)}deg) translateY(-2px)`};const reset=()=>{rect=null;el.style.transform=''};el.addEventListener('pointermove',move);el.addEventListener('pointerleave',reset);el.addEventListener('pointercancel',reset)})})();
+
+
+// V5.5 — unified navigation, searchable page index and accessible mobile workspace.
+(()=>{
+ const side=document.getElementById('sidebar');
+ const nav=side?.querySelector('nav');
+ if(!nav) return;
+ const links=[...nav.querySelectorAll(':scope > a')];
+ const groups=[
+  ['START HERE', ['index.html','dashboard.html','about.html','contact.html']],
+  ['PROJECTS', ['projects.html','skyline.html','case-study.html','roadmap.html','timeline.html','milestones.html','achievements.html','updates.html','now.html']],
+  ['CREATOR WORKSPACE', ['studio.html','lab.html','playground.html','journal.html','journal-room.html','field-notes.html','learning.html','principles-lab.html']],
+  ['DISCOVER', ['gallery.html','launchpad.html','experience.html','universe.html','observatory.html','archive.html','community.html','concierge.html','atelier.html','garage.html','channel.html']],
+  ['TOOLS & SUPPORT', ['pa.html','vault.html','terminal.html','resources.html','faq.html','principles.html','settings.html']]
+ ];
+ const current=location.pathname.split('/').pop()||'index.html';
+ const fragment=document.createDocumentFragment();
+ const searchWrap=document.createElement('div');searchWrap.className='pga55-nav-search';
+ const search=document.createElement('input');search.type='search';search.placeholder='Find a destination…';search.setAttribute('aria-label','Filter navigation links');search.autocomplete='off';searchWrap.append(search);fragment.append(searchWrap);
+ const byHref=new Map(links.map(a=>[a.getAttribute('href'),a]));
+ groups.forEach(([label,hrefs],i)=>{
+  const section=document.createElement('section');section.className='pga55-nav-group';
+  const heading=document.createElement('button');heading.type='button';heading.className='pga55-nav-heading';heading.setAttribute('aria-expanded',String(i===0||hrefs.includes(current)));heading.innerHTML=`<span>${label}</span><span aria-hidden="true">⌄</span>`;
+  const list=document.createElement('div');list.className='pga55-nav-items';list.hidden=!(i===0||hrefs.includes(current));
+  hrefs.forEach(href=>{const a=byHref.get(href);if(a){a.classList.toggle('active',href===current);list.append(a);byHref.delete(href)}});
+  heading.addEventListener('click',()=>{const open=heading.getAttribute('aria-expanded')!=='true';heading.setAttribute('aria-expanded',String(open));list.hidden=!open});
+  section.append(heading,list);fragment.append(section);
+ });
+ if(byHref.size){const section=document.createElement('section');section.className='pga55-nav-group';const heading=document.createElement('button');heading.type='button';heading.className='pga55-nav-heading';heading.textContent='MORE';heading.setAttribute('aria-expanded','false');const list=document.createElement('div');list.className='pga55-nav-items';list.hidden=true;for(const a of byHref.values())list.append(a);heading.addEventListener('click',()=>{const open=heading.getAttribute('aria-expanded')!=='true';heading.setAttribute('aria-expanded',String(open));list.hidden=!open});section.append(heading,list);fragment.append(section)}
+ nav.replaceChildren(fragment);
+ search.addEventListener('input',()=>{const q=search.value.trim().toLowerCase();nav.querySelectorAll('.pga55-nav-group').forEach(group=>{let visible=0;group.querySelectorAll('.pga55-nav-items a').forEach(a=>{const show=!q||a.textContent.toLowerCase().includes(q);a.hidden=!show;if(show)visible++});group.hidden=visible===0;if(q){group.querySelector('.pga55-nav-items').hidden=false;group.querySelector('.pga55-nav-heading').setAttribute('aria-expanded','true')}})});
+ // Build one consistent command palette from the actual page navigation on every page.
+ let modal=document.getElementById('commandModal');
+ if(!modal){modal=document.createElement('div');modal.id='commandModal';modal.className='command-modal';modal.setAttribute('role','dialog');modal.setAttribute('aria-modal','true');modal.setAttribute('aria-label','Quick navigation');modal.innerHTML='<div class="command-inner"><div class="modal-top"><b>QUICK NAVIGATION</b><button type="button" id="closeCommand" aria-label="Close quick navigation">×</button></div><input class="field" id="commandSearch" type="search" placeholder="Search all destinations…"><div id="commandLinks"></div><small>ESC to close · CTRL/CMD + K to open</small></div>';document.body.append(modal)}
+ const linksBox=modal.querySelector('#commandLinks');
+ if(linksBox){linksBox.replaceChildren();links.forEach(a=>{const copy=document.createElement('a');copy.href=a.getAttribute('href');copy.innerHTML=`<span aria-hidden="true">${a.querySelector('span')?.textContent||'↗'}</span>${a.textContent.trim()}<b aria-hidden="true">↗</b>`;linksBox.append(copy)})}
+ const input=modal.querySelector('#commandSearch');
+ const closeBtn=modal.querySelector('#closeCommand');
+ const open=()=>{modal.classList.add('open');if(input){input.value='';linksBox?.querySelectorAll('a').forEach(a=>a.hidden=false);setTimeout(()=>input.focus(),30)}};
+ const close=()=>modal.classList.remove('open');
+ let launcher=document.getElementById('commandLaunch');
+ if(!launcher){launcher=document.createElement('button');launcher.type='button';launcher.id='commandLaunch';launcher.className='pga55-quick';launcher.textContent='⌕ Quick jump';document.querySelector('.topbar')?.append(launcher)}
+ launcher.addEventListener('click',open);closeBtn?.addEventListener('click',close);modal.addEventListener('click',e=>{if(e.target===modal)close()});
+ input?.addEventListener('input',()=>{const q=input.value.trim().toLowerCase();linksBox?.querySelectorAll('a').forEach(a=>a.hidden=!a.textContent.toLowerCase().includes(q))});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')close();if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();open()}});
+ // Keep the dock search useful on every page, including pages without the legacy palette.
+ document.getElementById('dockSearch')?.addEventListener('click',open);
+ // Record page visits locally for browser history only; never transmit this data.
+ try{const key='pga55_recent_pages';let recent=JSON.parse(localStorage.getItem(key)||'[]');if(!Array.isArray(recent))recent=[];recent=[current,...recent.filter(x=>x!==current)].slice(0,5);localStorage.setItem(key,JSON.stringify(recent))}catch{}
+})();
